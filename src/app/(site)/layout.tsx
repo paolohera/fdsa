@@ -13,6 +13,10 @@ const accreditations = [
   { src: "/logo/kagawaran.png", alt: "Department of Education" },
 ];
 
+// Public pages that would otherwise be fully static still refresh every 60s,
+// so the development notice doesn't stay frozen at its build-time value.
+export const revalidate = 60;
+
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <>

@@ -1,8 +1,8 @@
-import { createClient } from "@/lib/supabase/server";
+import { createStaticClient } from "@/lib/supabase/server-static";
 import DevNoticeModal from "./dev-notice-modal";
 
 export default async function DevNoticeGate() {
-  const supabase = await createClient();
+  const supabase = await createStaticClient();
 
   const { data: notice } = await supabase
     .from("dev_notice")

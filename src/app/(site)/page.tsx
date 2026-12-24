@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
+import { createStaticClient } from "@/lib/supabase/server-static";
 import HeroSection from "@/components/hero-section";
 import ScrollReveal from "@/components/scroll-reveal";
 import ScrollStagger from "@/components/scroll-stagger";
@@ -11,49 +11,57 @@ import { sortByPriority } from "@/lib/news-priority";
 export const revalidate = 60; // re-check for new published posts every 60s
 
 export default async function HomePage() {
-  const supabase = await createClient();
+  // Public data only, so use the cookie-free client: it lets this page be cached.
+  const supabase = await createStaticClient();
 
-  // Pinned/featured posts — shown in the coverflow at the top of the section.
-  const { data: highlightedPosts } = await supabase
-    .from("news_posts")
-    .select("id, title, slug, body, created_at, image_url, location, priority")
-    .eq("published", true)
-    .in("priority", ["pinned", "featured"])
-    .order("created_at", { ascending: false })
-    .limit(5);
-
-  // Everything else — shown in the bento grid below the coverflow.
-  const { data: normalPosts } = await supabase
-    .from("news_posts")
-    .select("id, title, slug, body, created_at, image_url, location, priority")
-    .eq("published", true)
-    .eq("priority", "normal")
-    .order("created_at", { ascending: false })
-    .limit(6);
+  // Run all queries at the same time instead of one after another.
+  const [
+    // Pinned/featured posts — shown in the coverflow at the top of the section.
+    { data: highlightedPosts },
+    // Everything else — shown in the bento grid below the coverflow.
+    { data: normalPosts },
+    { data: aboutImage },
+    { data: heroImage },
+    // "What We Offer" homepage cards — admin-managed via /admin/what-we-offer.
+    // The featured program (if any) is fetched separately, with its gallery,
+    // to power the big carousel above the list.
+    { data: featuredProgramData },
+    // The rest of the cards — the featured one is excluded so it doesn't
+    // appear twice.
+    { data: featuredProgramsData },
+  ] = await Promise.all([
+    supabase
+      .from("news_posts")
+      .select("id, title, slug, body, created_at, image_url, location, priority")
+      .eq("published", true)
+      .in("priority", ["pinned", "featured"])
+      .order("created_at", { ascending: false })
+      .limit(5),
+    supabase
+      .from("news_posts")
+      .select("id, title, slug, body, created_at, image_url, location, priority")
+      .eq("published", true)
+      .eq("priority", "normal")
+      .order("created_at", { ascending: false })
+      .limit(6),
+    supabase.from("about_image").select("image_url").maybeSingle(),
+    supabase.from("hero_image").select("image_url").maybeSingle(),
+    supabase
+      .from("homepage_programs")
+      .select(
+        "code, track, name, description, image_url, link_href, homepage_program_images(image_url, sort_order)"
+      )
+      .eq("is_featured", true)
+      .maybeSingle(),
+    supabase
+      .from("homepage_programs")
+      .select("id, code, track, name, description, image_url, link_href")
+      .eq("is_featured", false)
+      .order("sort_order", { ascending: true }),
+  ]);
 
   const highlighted = highlightedPosts ? sortByPriority(highlightedPosts) : [];
   const normal = normalPosts ?? [];
-
-  const { data: aboutImage } = await supabase
-    .from("about_image")
-    .select("image_url")
-    .maybeSingle();
-
-  const { data: heroImage } = await supabase
-    .from("hero_image")
-    .select("image_url")
-    .maybeSingle();
-
-  // "What We Offer" homepage cards — admin-managed via /admin/what-we-offer.
-  // The featured program (if any) is fetched separately, with its gallery,
-  // to power the big carousel above the list.
-  const { data: featuredProgramData } = await supabase
-    .from("homepage_programs")
-    .select(
-      "code, track, name, description, image_url, link_href, homepage_program_images(image_url, sort_order)"
-    )
-    .eq("is_featured", true)
-    .maybeSingle();
 
   const featuredProgram = featuredProgramData
     ? {
@@ -63,14 +71,6 @@ export default async function HomePage() {
           .sort((a, b) => a.sort_order - b.sort_order),
       }
     : null;
-
-  // Everything else — the featured program (already shown above) is
-  // excluded here so it doesn't appear twice.
-  const { data: featuredProgramsData } = await supabase
-    .from("homepage_programs")
-    .select("id, code, track, name, description, image_url, link_href")
-    .eq("is_featured", false)
-    .order("sort_order", { ascending: true });
 
   const featuredPrograms = featuredProgramsData ?? [];
 
