@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 type NewsCardProps = {
@@ -31,11 +32,12 @@ export default function NewsCard({
         }`}
       >
         {imageUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <Image
             src={imageUrl}
             alt={title}
-            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            fill
+            sizes="(min-width: 640px) 320px, 100vw"
+            className="object-cover transition duration-500 group-hover:scale-105"
           />
         ) : (
           <div

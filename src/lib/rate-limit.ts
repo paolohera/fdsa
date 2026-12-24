@@ -9,7 +9,7 @@ const redis = new Redis({
 // General site-wide limiter — generous, just catches obvious bot floods.
 export const generalRatelimit = new Ratelimit({
   redis,
-  limiter: Ratelimit.slidingWindow(60, "60 s"), // 60 requests / minute / IP
+  limiter: Ratelimit.slidingWindow(200, "60 s"), // 200 requests / minute / IP
   prefix: "ratelimit:general",
   analytics: true,
 });

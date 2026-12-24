@@ -7,6 +7,7 @@ import {
   useRef,
   type CSSProperties,
 } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 
 type NewsSlide = {
@@ -195,18 +196,14 @@ export default function NewsCoverflow({
               aria-hidden={!visible}
             >
               {slide.imageUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
+                <Image
                   src={slide.imageUrl}
                   alt={slide.title}
+                  fill
+                  sizes="420px"
                   draggable={false}
                   style={{
-                    position: "absolute",
-                    inset: 0,
-                    width: "100%",
-                    height: "100%",
                     objectFit: "cover",
-                    display: "block",
                     userSelect: "none",
                   }}
                 />

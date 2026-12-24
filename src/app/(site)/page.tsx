@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { createStaticClient } from "@/lib/supabase/server-static";
 import HeroSection from "@/components/hero-section";
@@ -90,12 +91,13 @@ export default async function HomePage() {
               <span className="pointer-events-none absolute -bottom-3 -right-3 h-8 w-8 border-b-2 border-r-2 border-brass sm:-bottom-4 sm:-right-4" />
 
               {aboutImage ? (
-                <div className="aspect-[4/3] w-full overflow-hidden bg-ink/5">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-ink/5">
+                  <Image
                     src={aboutImage.image_url}
                     alt="FDSA campus at Mactan-Cebu International Airport"
-                    className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.02]"
+                    fill
+                    sizes="(min-width: 640px) 50vw, 100vw"
+                    className="object-cover transition duration-700 group-hover:scale-[1.02]"
                   />
                 </div>
               ) : (
@@ -219,11 +221,12 @@ export default async function HomePage() {
                 <div className="sm:col-span-3">
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-ink/5">
                     {program.image_url ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
+                      <Image
                         src={program.image_url}
                         alt={program.name}
-                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                        fill
+                        sizes="(min-width: 640px) 240px, 100vw"
+                        className="object-cover transition duration-500 group-hover:scale-105"
                       />
                     ) : (
                       <div className="flex h-full w-full flex-col items-center justify-center gap-1 border border-dashed border-ink/25 text-center">

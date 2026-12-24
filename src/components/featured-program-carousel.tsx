@@ -8,6 +8,7 @@ import {
   type CSSProperties,
   type PointerEvent as ReactPointerEvent,
 } from "react";
+import Image from "next/image";
 import Link from "next/link";
 
 type ContentSlide = {
@@ -212,16 +213,14 @@ export default function FeaturedProgramCarousel({
     return (
       <>
         {slideData.imageUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <Image
             src={slideData.imageUrl}
             alt=""
+            fill
+            sizes="(min-width: 1024px) 976px, 100vw"
+            loading="eager"
             draggable={false}
             style={{
-              position: "absolute",
-              inset: 0,
-              width: "100%",
-              height: "100%",
               objectFit: "contain",
               userSelect: "none",
             }}
