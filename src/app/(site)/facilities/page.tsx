@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import ScrollReveal from "@/components/scroll-reveal";
 import ScrollStagger from "@/components/scroll-stagger";
-import { createClient } from "@/lib/supabase/server";
+import { createStaticClient } from "@/lib/supabase/server-static";
 
 export const metadata: Metadata = {
   title: "Facilities",
@@ -18,7 +18,7 @@ const placeholderBg =
 export const revalidate = 60;
 
 export default async function FacilitiesPage() {
-  const supabase = await createClient();
+  const supabase = await createStaticClient();
 
   const { data: facilities } = await supabase
     .from("facilities")
@@ -94,6 +94,8 @@ export default async function FacilitiesPage() {
                     <img
                       src={coverImage}
                       alt={facility.title}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                     />
                   ) : (

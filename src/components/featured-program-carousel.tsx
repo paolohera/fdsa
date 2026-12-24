@@ -86,7 +86,6 @@ export default function FeaturedProgramCarousel({
   const slidingRef = useRef(false);
   const pointerRef = useRef<{ relX: number; width: number } | null>(null);
   const [cursorSide, setCursorSide] = useState<Side>("none");
-  const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
 
   useEffect(() => {
@@ -167,7 +166,9 @@ export default function FeaturedProgramCarousel({
       const relX = e.clientX - rect.left;
       const relY = e.clientY - rect.top;
       pointerRef.current = { relX, width: rect.width };
-      setCursorPos({ x: relX, y: relY });
+      // Written straight to the DOM so moving the mouse doesn't re-render the carousel.
+      el.style.setProperty("--cursor-x", `${relX}px`);
+      el.style.setProperty("--cursor-y", `${relY}px`);
       setCursorSide(sideFor(relX, rect.width, index));
       if (!isHovering) setIsHovering(true);
     },
@@ -452,8 +453,8 @@ export default function FeaturedProgramCarousel({
       </div>
       <style>{`
         @keyframes fpc-badge-pulse {
-          0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(201,154,75,0)); }
-          50% { transform: scale(1.06); filter: drop-shadow(0 0 10px rgba(201,154,75,0.6)); }
+          0%, 100% { transform: scale(1); }
+          50% { transform: scale(1.06); }
         }
         .fpc-badge-pulse {
           animation: fpc-badge-pulse 1.8s ease-in-out infinite;
@@ -506,8 +507,8 @@ export default function FeaturedProgramCarousel({
         <div
           style={{
             position: "absolute",
-            left: cursorPos.x,
-            top: cursorPos.y,
+            left: "var(--cursor-x)",
+            top: "var(--cursor-y)",
             width: CURSOR_SIZE,
             height: CURSOR_SIZE,
             transform: "translate(-50%, -50%)",

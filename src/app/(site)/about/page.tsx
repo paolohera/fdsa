@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import StoryChapter from "@/components/story-chapter";
 import ScrollReveal from "@/components/scroll-reveal";
 import ScrollStagger from "@/components/scroll-stagger";
-import { createClient } from "@/lib/supabase/server";
+import { createStaticClient } from "@/lib/supabase/server-static";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -17,7 +17,7 @@ const placeholderBg =
   "repeating-linear-gradient(135deg, rgba(169,124,61,0.08) 0px, rgba(169,124,61,0.08) 2px, transparent 2px, transparent 22px), linear-gradient(160deg, var(--color-ink) 0%, #0a1220 100%)";
 
 export default async function AboutPage() {
-  const supabase = await createClient();
+  const supabase = await createStaticClient();
 
   const [{ data: timeline }, { data: visionMission }, { data: coreValues }] = await Promise.all([
     supabase
@@ -96,6 +96,8 @@ export default async function AboutPage() {
                     <img
                       src={item.image_url}
                       alt={item.label}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover"
                     />
                   ) : (

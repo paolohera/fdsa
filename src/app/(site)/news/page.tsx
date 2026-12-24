@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { createClient } from "@/lib/supabase/server";
+import { createStaticClient } from "@/lib/supabase/server-static";
 import NewsCard from "@/components/news-card";
 import ScrollReveal from "@/components/scroll-reveal";
 import { sortByPriority } from "@/lib/news-priority";
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export const revalidate = 60;
 
 export default async function NewsListPage() {
-  const supabase = await createClient();
+  const supabase = await createStaticClient();
 
   const { data: rawPosts } = await supabase
     .from("news_posts")

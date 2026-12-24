@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import ScrollReveal from "@/components/scroll-reveal";
 import MagneticProgramCarousel from "@/components/magnetic-program-carousel";
-import { createClient } from "@/lib/supabase/server";
+import { createStaticClient } from "@/lib/supabase/server-static";
 import { baccalaureatePrograms, twoYearPrograms, shsPrograms } from "@/lib/program-data";
 
 export const metadata: Metadata = {
@@ -11,10 +11,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/programs" },
 };
 
-export const revalidate = 3600;
+export const revalidate = 60;
 
 export default async function ProgramsPage() {
-  const supabase = await createClient();
+  const supabase = await createStaticClient();
 
   const { data: images } = await supabase
     .from("program_images")
