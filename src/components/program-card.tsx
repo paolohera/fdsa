@@ -29,18 +29,19 @@ export default function ProgramCard({
           href={`/enroll?program=${encodeURIComponent(program.code)}&name=${encodeURIComponent(program.name)}&track=${encodeURIComponent(trackSlug)}`}
           className="mt-4 inline-flex items-center gap-2 bg-ink px-5 py-2.5 text-xs font-semibold uppercase tracking-wide text-parchment transition hover:bg-brass hover:text-ink"
         >
-          Enroll Now
+          Pre-Enroll Now
         </Link>
       </div>
 
       <div className="grid grid-cols-1 gap-8 px-6 py-8 sm:grid-cols-2 sm:px-8">
+        {program.curriculum.some((item) => !item.startsWith("TODO")) && (
         <div>
           <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-brass">
             <ClipboardList size={14} />
             Curriculum Highlights
           </h3>
           <ul className="mt-3 space-y-2">
-            {program.curriculum.map((item) => (
+            {program.curriculum.filter((item) => !item.startsWith("TODO")).map((item) => (
               <li key={item} className="flex items-start gap-2 text-sm leading-6 text-charcoal/80">
                 <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-brass" />
                 {item}
@@ -48,6 +49,7 @@ export default function ProgramCard({
             ))}
           </ul>
         </div>
+        )}
 
         <div>
           <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-brass">

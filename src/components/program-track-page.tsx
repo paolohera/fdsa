@@ -3,14 +3,15 @@ import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import ScrollReveal from "@/components/scroll-reveal";
 import ScrollStagger from "@/components/scroll-stagger";
 import ProgramCard from "@/components/program-card";
+import { getProgramContent } from "@/lib/program-content";
 import type { Program } from "@/lib/program-data";
 
-export default function ProgramTrackPage({
+export default async function ProgramTrackPage({
   eyebrow,
   title,
   intro,
-  programs,
-  requirementGroups,
+  programs: defaultPrograms,
+  requirementGroups: defaultGroups,
   trackSlug,
 }: {
   eyebrow: string;
@@ -20,6 +21,13 @@ export default function ProgramTrackPage({
   requirementGroups: { label: string; items: string[] }[];
   trackSlug: string;
 }) {
+  const content = await Promise.all(
+    defaultPrograms.map((p) => getProgramContent(p, eyebrow, defaultGroups))
+  );
+  const programs = content.map((c) => c.program);
+  // The track's requirement list follows its first program.
+  const requirementGroups = content[0]?.requirementGroups ?? defaultGroups;
+
   return (
     <div>
       <section className="relative overflow-hidden bg-ink">

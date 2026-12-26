@@ -4,8 +4,8 @@ import EnrollmentForm from "./enrollment-form";
 import ScrollReveal from "@/components/scroll-reveal";
 
 export const metadata: Metadata = {
-  title: "Enroll Now",
-  description: "Apply to a program at Flight Dynamics School of Aeronautics.",
+  title: "Pre-Enrollment",
+  description: "Pre-enroll online at Flight Dynamics School of Aeronautics, then complete your enrollment on campus.",
   alternates: { canonical: "/enroll" },
 };
 
@@ -42,17 +42,45 @@ export default async function EnrollPage({
             className="mt-2 text-4xl text-parchment"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Enroll Now
+            Pre-Enrollment
           </h1>
           {name && (
             <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-parchment/70">
-              Applying for <span className="font-semibold text-brass">{name}</span>
+              Pre-enrolling for <span className="font-semibold text-brass">{name}</span>
             </p>
           )}
         </ScrollReveal>
       </section>
 
-      <section className="mx-auto max-w-xl px-6 py-16">
+      <section className="mx-auto grid max-w-5xl items-start gap-8 px-6 py-16 lg:grid-cols-[2fr_3fr]">
+        <aside className="border border-ink/15 border-t-4 border-t-brass bg-paper p-6 sm:p-8">
+          <h2 className="text-2xl text-ink" style={{ fontFamily: "var(--font-display)" }}>
+            How It Works
+          </h2>
+          <p className="mt-3 text-sm leading-6 text-charcoal/80">
+            This form is a pre-enrollment only. It does not enroll you yet.
+          </p>
+          <ol className="mt-5 space-y-4">
+            {[
+              ["Pre-enroll online", "Fill in and submit this form."],
+              ["Wait for our reply", "Our admissions team will reach out."],
+              ["Visit the campus", "Bring your requirements and complete your enrollment in person."],
+            ].map(([title, text], i) => (
+              <li key={title} className="flex gap-3">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center bg-ink text-xs font-semibold text-parchment">
+                  {i + 1}
+                </span>
+                <div>
+                  <p className="text-sm font-semibold text-ink">{title}</p>
+                  <p className="text-sm leading-6 text-charcoal/75">{text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-6 border-t border-ink/10 pt-4 text-sm leading-6 text-charcoal/80">
+            The Runway Building, Pak-Pakan Rd, Lapu-Lapu City, Cebu
+          </p>
+        </aside>
         <EnrollmentForm
           fields={fields ?? []}
           programCode={program ?? null}

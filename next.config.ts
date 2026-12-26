@@ -23,6 +23,15 @@ const nextConfig: NextConfig = {
   // Gzip/Brotli compression for served assets — on by default on Vercel,
   // but explicit here so it's not accidentally lost if deploy target changes.
   compress: true,
+  // Each program has its own page, so the old track list pages send visitors to
+  // /programs. Only the exact paths match; /programs/<track>/<code> is unaffected.
+  async redirects() {
+    return ["baccalaureate", "two-year-technical", "senior-high-school"].map((track) => ({
+      source: `/programs/${track}`,
+      destination: "/programs",
+      permanent: false,
+    }));
+  },
 };
 
 export default nextConfig;

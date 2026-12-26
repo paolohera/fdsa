@@ -50,7 +50,7 @@ export default function EnrollmentForm({
 
       {programName && (
         <div className="border border-brass/30 bg-brass/5 px-3 py-2 text-sm text-ink">
-          Applying for <span className="font-semibold">{programName}</span>
+          Pre-enrolling for <span className="font-semibold">{programName}</span>
         </div>
       )}
 
@@ -116,7 +116,7 @@ export default function EnrollmentForm({
       <TurnstileWidget />
 
       <AdminButton type="submit" disabled={pending} className="mt-2 justify-center">
-        {pending ? "Submitting…" : "Submit Application"}
+        {pending ? "Submitting…" : "Submit Pre-Enrollment"}
       </AdminButton>
     </form>
   );

@@ -94,60 +94,36 @@ export default async function AdminLayout({
     </div>
   );
 
-  // Sidebar navigation (scrollable)
+  // Sidebar navigation (scrollable), grouped the same way as the dashboard
+  const groupLabel = "px-3 pt-5 pb-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-parchment/50";
   const sidebarNav = (
-    <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-6">
+    <nav aria-label="Admin" className="min-h-0 flex-1 space-y-1 overflow-y-auto px-3 py-4">
       <AdminNavLink href="/admin" label="Dashboard" icon={<LayoutDashboard size={17} strokeWidth={2} />} />
-      <AdminNavLink href="/admin/news" label="News Management" icon={<Newspaper size={17} strokeWidth={2} />} matchNested />
-      <AdminNavLink href="/admin/hero" label="Hero Section" icon={<GalleryHorizontal size={17} strokeWidth={2} />} />
-      <AdminNavLink href="/admin/programs" label="Program Images" icon={<Images size={17} strokeWidth={2} />} />
-      <AdminNavLink href="/admin/what-we-offer" label="What We Offer" icon={<GraduationCap size={17} strokeWidth={2} />} />
 
-      <p className="px-3 pt-5 pb-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-parchment/30">
-        About Page
-      </p>
+      <p className={groupLabel}>Inbox</p>
+      <AdminNavLink href="/admin/enrollment" label="Enrollment" icon={<ClipboardCheck size={17} strokeWidth={2} />} badge={newApplications ?? 0} matchNested />
+      <AdminNavLink href="/admin/messages" label="Messages" icon={<Mail size={17} strokeWidth={2} />} badge={unreadMessages ?? 0} />
+      <AdminNavLink href="/admin/live-chat" label="Live Chat" icon={<MessageCircle size={17} strokeWidth={2} />} badge={openChats ?? 0} matchNested />
+
+      <p className={groupLabel}>Homepage</p>
+      <AdminNavLink href="/admin/hero" label="Hero Picture" icon={<GalleryHorizontal size={17} strokeWidth={2} />} />
+      <AdminNavLink href="/admin/what-we-offer" label="What We Offer" icon={<GraduationCap size={17} strokeWidth={2} />} />
+      <AdminNavLink href="/admin/news" label="News & Events" icon={<Newspaper size={17} strokeWidth={2} />} matchNested />
+
+      <p className={groupLabel}>Programs & Campus</p>
+      <AdminNavLink href="/admin/program-content" label="Program Content" icon={<GraduationCap size={17} strokeWidth={2} />} />
+      <AdminNavLink href="/admin/programs" label="Program Images" icon={<Images size={17} strokeWidth={2} />} />
+      <AdminNavLink href="/admin/facilities" label="Facilities" icon={<Images size={17} strokeWidth={2} />} matchNested />
+
+      <p className={groupLabel}>About Page</p>
       <AdminNavLink href="/admin/about" label="About Image" icon={<ImageIcon size={17} strokeWidth={2} />} />
       <AdminNavLink href="/admin/about/timeline" label="Timeline" icon={<Clock size={17} strokeWidth={2} />} />
-      <AdminNavLink
-        href="/admin/about/vision-mission"
-        label="Vision & Mission"
-        icon={<Compass size={17} strokeWidth={2} />}
-      />
+      <AdminNavLink href="/admin/about/vision-mission" label="Vision & Mission" icon={<Compass size={17} strokeWidth={2} />} />
       <AdminNavLink href="/admin/about/values" label="Core Values" icon={<Gem size={17} strokeWidth={2} />} />
 
-      <p className="px-3 pt-5 pb-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-parchment/30">
-        Site
-      </p>
-      <AdminNavLink
-        href="/admin/dev-notice"
-        label="Development Notice"
-        icon={<Construction size={17} strokeWidth={2} />}
-      />
-      <AdminNavLink
-        href="/admin/messages"
-        label="Messages"
-        icon={<Mail size={17} strokeWidth={2} />}
-        badge={unreadMessages ?? 0}
-      />
-      <AdminNavLink
-        href="/admin/live-chat"
-        label="Live Chat"
-        icon={<MessageCircle size={17} strokeWidth={2} />}
-        badge={openChats ?? 0}
-      />
-<AdminNavLink
-          href="/admin/enrollment"
-          label="Enrollment"
-          icon={<ClipboardCheck size={17} strokeWidth={2} />}
-          badge={newApplications ?? 0}
-          matchNested
-        />
-        <AdminNavLink
-          href="/admin/facilities"
-          label="Facilities"
-          icon={<Images size={17} strokeWidth={2} />}
-        />
-      </nav>
+      <p className={groupLabel}>Site Settings</p>
+      <AdminNavLink href="/admin/dev-notice" label="Development Notice" icon={<Construction size={17} strokeWidth={2} />} />
+    </nav>
   );
 
   // Sidebar footer (fixed at bottom) - New Post button + View live site

@@ -106,6 +106,9 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
                     <Link href="/help-centre" className="w-fit transition hover:text-parchment">
                       Help Centre
                     </Link>
+                    <Link href="/privacy" className="w-fit transition hover:text-parchment">
+                      Privacy Notice
+                    </Link>
                   </nav>
                 </div>
 

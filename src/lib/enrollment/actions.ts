@@ -70,6 +70,7 @@ export async function submitEnrollment(
 
   return {
     status: "success",
-    message: "Application received — thanks for applying! Our admissions team will reach out soon.",
+    message:
+      "Pre-enrollment received — thank you! Our admissions team will reach out soon. To finish enrolling, please visit the campus in person with your requirements.",
   };
 }

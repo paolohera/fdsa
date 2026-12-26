@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { createStaticClient } from "@/lib/supabase/server-static";
 import HeroSection from "@/components/hero-section";
+import HomeAdmissions from "@/components/home-admissions";
 import ScrollReveal from "@/components/scroll-reveal";
 import ScrollStagger from "@/components/scroll-stagger";
 import NewsCard from "@/components/news-card";
@@ -115,7 +116,7 @@ export default async function HomePage() {
                   brass/ink crest elsewhere on the site. Now a meaningful story anchor. */}
               <div
                 className="absolute -bottom-6 -right-2 flex h-28 w-28 rotate-[-6deg] flex-col items-center justify-center rounded-full border-2 border-brass bg-ink text-center shadow-xl sm:-right-6"
-                aria-label="Established 1988 — 36+ years of aviation education"
+                aria-label="Established 1988 — aviation education for more than three decades"
               >
                 <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-brass">
                   Est.
@@ -284,6 +285,8 @@ export default async function HomePage() {
           </Link>
         </div>
       </section>
+
+      <HomeAdmissions />
 
       {/* Latest news — coverflow for pinned/featured, bento grid for the rest */}
       <section className="mx-auto max-w-5xl px-6 py-16">
