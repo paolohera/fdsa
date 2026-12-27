@@ -154,49 +154,46 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* Core Values — modern image-card grid */}
-      <section className="mx-auto max-w-5xl px-6 py-16">
-        <ScrollReveal className="text-center">
-          <p
-            className="text-xs font-semibold uppercase tracking-[0.3em] text-brass"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            What Guides Us
-          </p>
-          <h2
-            className="mt-2 text-3xl text-ink"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Core Values
-          </h2>
-        </ScrollReveal>
-
-        <ScrollStagger className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {coreValues?.map((value) => (
-            <div
-              key={value.id}
-              className="group relative flex aspect-[3/4] flex-col justify-end overflow-hidden border border-ink/15"
-              style={{ background: placeholderBg }}
+      {/* Core Values — large initials in aligned columns, spelling out the set */}
+      <section className="bg-ink">
+        <div className="mx-auto max-w-6xl px-6 py-20">
+          <ScrollReveal className="text-center">
+            <p
+              className="text-xs font-semibold uppercase tracking-[0.3em] text-brass"
+              style={{ fontFamily: "var(--font-display)" }}
             >
-              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-transparent transition group-hover:from-ink/95" />
-              <div className="relative z-10 p-5">
+              What Guides Us
+            </p>
+            <h2
+              className="mt-2 text-3xl text-parchment sm:text-4xl"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              Core Values
+            </h2>
+          </ScrollReveal>
+
+          <ScrollStagger className="mt-12 grid gap-px border border-parchment/15 bg-parchment/15 sm:grid-cols-2 lg:grid-cols-4">
+            {coreValues?.map((value) => (
+              <div key={value.id} className="group relative h-full bg-ink p-8 transition-colors hover:bg-parchment">
+                <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-brass transition-transform duration-500 group-hover:scale-x-100" />
                 <span
-                  className="text-4xl font-bold text-brass"
+                  aria-hidden
+                  className="block text-8xl leading-none text-brass"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
                   {value.letter}
                 </span>
                 <h3
-                  className="mt-1 text-lg text-parchment"
+                  className="mt-6 border-t border-brass/40 pt-5 text-xl text-parchment group-hover:text-ink"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
                   {value.title}
                 </h3>
-                <p className="mt-2 text-xs leading-5 text-parchment/75">{value.body}</p>
+                <p className="mt-3 text-sm leading-7 text-parchment/80 group-hover:text-charcoal">{value.body}</p>
               </div>
-            </div>
-          ))}
-        </ScrollStagger>
+            ))}
+          </ScrollStagger>
+        </div>
       </section>
     </div>
   );

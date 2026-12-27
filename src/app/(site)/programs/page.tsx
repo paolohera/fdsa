@@ -16,12 +16,13 @@ export const revalidate = 60;
 export default async function ProgramsPage() {
   const supabase = await createStaticClient();
 
-  const { data: images } = await supabase
-    .from("program_images")
-    .select("program_code, image_url, label, is_custom");
+  // select("*") so the page still works before the "hidden" column has been added.
+  const { data: images } = await supabase.from("program_images").select("*");
 
   const imageByCode = new Map((images ?? []).map((img) => [img.program_code, img.image_url]));
   const customCards = (images ?? []).filter((img) => img.is_custom);
+
+  const hidden = new Set((images ?? []).filter((img) => img.hidden).map((img) => img.program_code));
 
   const allPrograms = [
     ...baccalaureatePrograms.map((p) => ({
@@ -46,7 +47,7 @@ export default async function ProgramsPage() {
       code: c.program_code,
       imageSrc: c.image_url ?? undefined,
     })),
-  ];
+  ].filter((item) => !hidden.has(item.code));
 
   return (
     <div>

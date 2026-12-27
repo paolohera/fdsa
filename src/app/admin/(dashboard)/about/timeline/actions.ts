@@ -1,167 +1,104 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
-function randomFileName(originalName: string) {
-  const ext = originalName.includes(".") ? originalName.split(".").pop() : "jpg";
-  return `${crypto.randomUUID()}.${ext}`;
-}
+type Result = { error?: string };
 
-export async function createTimelineEntry(formData: FormData) {
-  const supabase = await createClient();
+const BUCKET = "timeline-images";
 
-  const year = formData.get("year") as string;
-  const title = formData.get("title") as string;
-  const body = formData.get("body") as string;
-  const imageFile = formData.get("image") as File | null;
-
-  const { data: maxRow } = await supabase
-    .from("timeline_entries")
-    .select("sort_order")
-    .order("sort_order", { ascending: false })
-    .limit(1)
-    .maybeSingle();
-
-  const nextOrder = (maxRow?.sort_order ?? 0) + 1;
-
-  let imageUrl: string | null = null;
-  let storagePath: string | null = null;
-
-  if (imageFile && imageFile.size > 0) {
-    const path = randomFileName(imageFile.name);
-    const { error: uploadError } = await supabase.storage
-      .from("timeline-images")
-      .upload(path, imageFile);
-
-    if (uploadError) {
-      redirect(`/admin/about/timeline/new?error=${encodeURIComponent(uploadError.message)}`);
-    }
-
-    const {
-      data: { publicUrl },
-    } = supabase.storage.from("timeline-images").getPublicUrl(path);
-
-    imageUrl = publicUrl;
-    storagePath = path;
-  }
-
-  const { error } = await supabase.from("timeline_entries").insert({
-    year,
-    title,
-    body,
-    sort_order: nextOrder,
-    image_url: imageUrl,
-    storage_path: storagePath,
-  });
-
-  if (error) {
-    redirect(`/admin/about/timeline/new?error=${encodeURIComponent(error.message)}`);
-  }
-
-  revalidatePath("/admin/about/timeline");
+function refresh() {
+  revalidatePath("/admin/about");
   revalidatePath("/about");
-  redirect("/admin/about/timeline");
 }
 
-export async function updateTimelineEntry(id: string, formData: FormData) {
+/** Adds a new entry (no id) or updates an existing one. */
+export async function saveTimelineEntry(formData: FormData): Promise<Result> {
   const supabase = await createClient();
+  const id = String(formData.get("id") ?? "");
+  const year = String(formData.get("year") ?? "").trim();
+  const title = String(formData.get("title") ?? "").trim();
+  const body = String(formData.get("body") ?? "").trim();
+  if (!year || !title || !body) return { error: "Year, title and description are required." };
 
-  const year = formData.get("year") as string;
-  const title = formData.get("title") as string;
-  const body = formData.get("body") as string;
-  const imageFile = formData.get("image") as File | null;
+  const file = formData.get("image");
+  const hasFile = file instanceof File && file.size > 0;
+  const removePhoto = formData.get("removeImage") === "on";
 
-  const updates: Record<string, unknown> = { year, title, body };
+  let oldPath: string | null = null;
+  if (id && (hasFile || removePhoto)) {
+    const { data } = await supabase.from("timeline_entries").select("storage_path").eq("id", id).maybeSingle();
+    oldPath = data?.storage_path ?? null;
+  }
 
-  if (imageFile && imageFile.size > 0) {
-    const { data: existing } = await supabase
+  const values: Record<string, unknown> = { year, title, body };
+  if (removePhoto) {
+    values.image_url = null;
+    values.storage_path = null;
+  }
+  if (hasFile) {
+    const path = `${crypto.randomUUID()}.${file.name.split(".").pop() || "jpg"}`;
+    const { error } = await supabase.storage.from(BUCKET).upload(path, file);
+    if (error) return { error: error.message };
+    values.image_url = supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+    values.storage_path = path;
+  }
+
+  if (id) {
+    const { error } = await supabase.from("timeline_entries").update(values).eq("id", id);
+    if (error) return { error: error.message };
+  } else {
+    const { data: last } = await supabase
       .from("timeline_entries")
-      .select("storage_path")
-      .eq("id", id)
+      .select("sort_order")
+      .order("sort_order", { ascending: false })
+      .limit(1)
       .maybeSingle();
-
-    const path = randomFileName(imageFile.name);
-    const { error: uploadError } = await supabase.storage
-      .from("timeline-images")
-      .upload(path, imageFile);
-
-    if (uploadError) {
-      redirect(`/admin/about/timeline/${id}?error=${encodeURIComponent(uploadError.message)}`);
-    }
-
-    const {
-      data: { publicUrl },
-    } = supabase.storage.from("timeline-images").getPublicUrl(path);
-
-    updates.image_url = publicUrl;
-    updates.storage_path = path;
-
-    if (existing?.storage_path) {
-      await supabase.storage.from("timeline-images").remove([existing.storage_path]);
-    }
+    const { error } = await supabase
+      .from("timeline_entries")
+      .insert({ ...values, sort_order: (last?.sort_order ?? 0) + 1 });
+    if (error) return { error: error.message };
   }
 
-  const { error } = await supabase.from("timeline_entries").update(updates).eq("id", id);
-
-  if (error) {
-    redirect(`/admin/about/timeline/${id}?error=${encodeURIComponent(error.message)}`);
-  }
-
-  revalidatePath("/admin/about/timeline");
-  revalidatePath("/about");
-  redirect("/admin/about/timeline");
+  if (oldPath) await supabase.storage.from(BUCKET).remove([oldPath]);
+  refresh();
+  return {};
 }
 
-export async function deleteTimelineEntry(id: string) {
+export async function deleteTimelineEntry(id: string): Promise<Result> {
   const supabase = await createClient();
-
-  const { data: existing } = await supabase
+  const { data, error } = await supabase
     .from("timeline_entries")
-    .select("storage_path")
+    .delete()
     .eq("id", id)
+    .select("storage_path")
     .maybeSingle();
+  if (error || !data) return { error: error?.message ?? "Could not delete the entry." };
 
-  if (existing?.storage_path) {
-    await supabase.storage.from("timeline-images").remove([existing.storage_path]);
-  }
-
-  await supabase.from("timeline_entries").delete().eq("id", id);
-  revalidatePath("/admin/about/timeline");
-  revalidatePath("/about");
+  if (data.storage_path) await supabase.storage.from(BUCKET).remove([data.storage_path]);
+  refresh();
+  return {};
 }
 
 // Swaps sort_order with the neighboring entry in the given direction.
-export async function moveTimelineEntry(id: string, direction: "up" | "down") {
+export async function moveTimelineEntry(id: string, direction: "up" | "down"): Promise<Result> {
   const supabase = await createClient();
-
   const { data: entries } = await supabase
     .from("timeline_entries")
     .select("id, sort_order")
     .order("sort_order", { ascending: true });
-
-  if (!entries) return;
+  if (!entries) return { error: "Could not read the timeline." };
 
   const index = entries.findIndex((e) => e.id === id);
-  if (index === -1) return;
+  const other = entries[direction === "up" ? index - 1 : index + 1];
+  if (index === -1 || !other) return {};
 
-  const swapIndex = direction === "up" ? index - 1 : index + 1;
-  if (swapIndex < 0 || swapIndex >= entries.length) return;
-
-  const current = entries[index];
-  const swapWith = entries[swapIndex];
-
-  await supabase
+  const first = await supabase.from("timeline_entries").update({ sort_order: other.sort_order }).eq("id", id);
+  const second = await supabase
     .from("timeline_entries")
-    .update({ sort_order: swapWith.sort_order })
-    .eq("id", current.id);
-
-  await supabase
-    .from("timeline_entries")
-    .update({ sort_order: current.sort_order })
-    .eq("id", swapWith.id);
-
-  revalidatePath("/admin/about/timeline");
-  revalidatePath("/about");
+    .update({ sort_order: entries[index].sort_order })
+    .eq("id", other.id);
+  refresh();
+  const error = first.error ?? second.error;
+  return error ? { error: error.message } : {};
 }

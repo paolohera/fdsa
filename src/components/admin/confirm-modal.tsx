@@ -107,8 +107,6 @@ export default function ConfirmModal({
           </button>
         </div>
 
-        <p className="mt-4 text-sm leading-6 text-charcoal/70">{description}</p>
-
         <div className="mt-6 flex justify-end gap-2">
           <AdminButton
             variant="secondary"

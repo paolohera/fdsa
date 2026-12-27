@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { requireAdmin } from "@/lib/admin-auth";
 
 function randomFileName(originalName: string) {
   const ext = originalName.includes(".") ? originalName.split(".").pop() : "jpg";
@@ -140,6 +141,23 @@ export async function createCustomProgramCard(formData: FormData) {
   revalidatePath("/admin/programs");
   revalidatePath("/programs");
   redirect("/admin/programs");
+}
+
+export async function setProgramCardHidden(code: string, hidden: boolean) {
+  const { supabase } = await requireAdmin();
+
+  const { error } = await supabase
+    .from("program_images")
+    .upsert({ program_code: code, hidden }, { onConflict: "program_code" });
+
+  if (error) {
+    console.error("Could not change card visibility:", error.message);
+    return { ok: false };
+  }
+
+  revalidatePath("/admin/programs");
+  revalidatePath("/programs");
+  return { ok: true };
 }
 
 export async function deleteCustomProgramCard(code: string, storagePath: string | null) {

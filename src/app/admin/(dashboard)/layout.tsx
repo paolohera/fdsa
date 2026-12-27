@@ -8,7 +8,6 @@ import {
   GraduationCap,
   Construction,
   Image as ImageIcon,
-  Clock,
   Compass,
   Gem,
   Mail,
@@ -116,8 +115,7 @@ export default async function AdminLayout({
       <AdminNavLink href="/admin/facilities" label="Facilities" icon={<Images size={17} strokeWidth={2} />} matchNested />
 
       <p className={groupLabel}>About Page</p>
-      <AdminNavLink href="/admin/about" label="About Image" icon={<ImageIcon size={17} strokeWidth={2} />} />
-      <AdminNavLink href="/admin/about/timeline" label="Timeline" icon={<Clock size={17} strokeWidth={2} />} />
+      <AdminNavLink href="/admin/about" label="Photo & Timeline" icon={<ImageIcon size={17} strokeWidth={2} />} />
       <AdminNavLink href="/admin/about/vision-mission" label="Vision & Mission" icon={<Compass size={17} strokeWidth={2} />} />
       <AdminNavLink href="/admin/about/values" label="Core Values" icon={<Gem size={17} strokeWidth={2} />} />
 
@@ -197,7 +195,7 @@ export default async function AdminLayout({
       <SidebarProvider>
         <div className="min-h-screen bg-parchment">
           {/* Desktop sidebar — fixed rail, hidden below lg */}
-          <aside className="fixed inset-y-0 left-0 z-40 hidden h-screen flex-col border-r border-parchment/10 bg-ink lg:flex transition-all duration-300 ease-out">
+          <aside className="fixed inset-y-0 left-0 z-40 hidden h-screen w-64 flex-col border-r border-parchment/10 bg-ink lg:flex transition-all duration-300 ease-out">
             <div className="flex flex-col h-full">
               {sidebarHeader}
               {sidebarNav}
@@ -208,7 +206,7 @@ export default async function AdminLayout({
           {/* Content */}
           <div className="flex flex-col lg:ml-64 transition-all duration-300 ease-out">
             {/* Top bar */}
-            <header className="fixed inset-x-0 top-0 z-30 flex h-16 items-center justify-between border-b border-t-[3px] border-ink/10 border-t-brass bg-paper/80 px-4 backdrop-blur-md sm:px-8 lg:left-64 transition-all duration-300 ease-out">
+            <header className="fixed inset-x-0 top-0 z-30 flex h-16 items-center justify-between border-b border-t-[3px] border-ink/10 border-t-brass bg-paper/80 px-4 backdrop-blur-md sm:px-8 lg:left-64 lg:px-12 transition-all duration-300 ease-out">
               <div className="flex flex-1 items-center gap-3 sm:gap-4">
                 <AdminMobileSidebarToggle>
                   {mobileDrawerContent}
@@ -224,7 +222,7 @@ export default async function AdminLayout({
             </header>
 
             <main className="mt-16 flex-1 px-4 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-12">
-              <div className="mx-auto max-w-7xl">{children}</div>
+              {children}
             </main>
           </div>
         </div>

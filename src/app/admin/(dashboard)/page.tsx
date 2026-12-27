@@ -5,7 +5,6 @@ import {
   Image as ImageIcon,
   Images,
   GraduationCap,
-  Clock,
   Compass,
   Gem,
   Building2,
@@ -43,8 +42,7 @@ const sections = [
   {
     title: "About Page",
     tools: [
-      { label: "About Image", hint: "Change the campus photo", href: "/admin/about", icon: ImageIcon },
-      { label: "Timeline", hint: "School history entries", href: "/admin/about/timeline", icon: Clock },
+      { label: "Photo & Timeline", hint: "About photo and school history", href: "/admin/about", icon: ImageIcon },
       { label: "Vision & Mission", hint: "Edit both statements", href: "/admin/about/vision-mission", icon: Compass },
       { label: "Core Values", hint: "Edit the values list", href: "/admin/about/values", icon: Gem },
     ],
@@ -167,7 +165,7 @@ export default async function AdminDashboard() {
           {sections.map((section) => (
             <div key={section.title}>
               <h3 className="mb-2 text-xs font-semibold uppercase tracking-widest text-charcoal/70">{section.title}</h3>
-              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+              <div className="grid gap-3 grid-cols-[repeat(auto-fit,minmax(16rem,1fr))]">
                 {section.tools.map(({ label, hint, href, icon: Icon }) => (
                   <Link key={href} href={href} className={`group ${focusRing}`}>
                     <AdminCard className="flex h-full items-start gap-3 p-4 group-hover:border-brass group-hover:bg-ink/5">

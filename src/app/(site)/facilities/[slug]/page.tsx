@@ -94,13 +94,23 @@ export default async function FacilityDetailPage({
   const aboutText = facility.full_description;
   const showAboutSection = Boolean(aboutText) && aboutText !== introText;
 
+  // A long description with no line breaks is split into short paragraphs so it reads easily.
+  let paragraphs: string[] = (aboutText ?? "").split(/\n+/).filter((p: string) => p.trim());
+  if (paragraphs.length === 1 && paragraphs[0].length > 500) {
+    const sentences = paragraphs[0].split(/(?<=[.!?])\s+(?=[A-Z])/);
+    paragraphs = [];
+    for (let i = 0; i < sentences.length; i += 3) {
+      paragraphs.push(sentences.slice(i, i + 3).join(" "));
+    }
+  }
+
   return (
     <div>
-      <section className="border-b border-ink/10 bg-paper">
-        <div className="mx-auto max-w-3xl px-6 pt-28 pb-12 sm:pt-32 lg:pt-40">
+      <section className="bg-ink">
+        <div className="mx-auto max-w-[1500px] px-6 pt-28 pb-12 sm:pt-32 lg:px-10 lg:pt-44 lg:pb-16">
           <Link
             href="/facilities"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-brass transition hover:text-ink"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-parchment/70 transition hover:text-parchment"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M19 12H5" />
@@ -109,21 +119,23 @@ export default async function FacilityDetailPage({
             All Facilities
           </Link>
 
-          <ScrollReveal>
-            <p
-              className="mt-6 text-xs font-semibold uppercase tracking-[0.3em] text-brass"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              Campus
-            </p>
-            <h1
-              className="mt-2 text-4xl text-ink"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              {facility.title}
-            </h1>
+          <ScrollReveal className="mt-6 grid items-end gap-6 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <p
+                className="text-xs font-semibold uppercase tracking-[0.3em] text-brass"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                Campus
+              </p>
+              <h1
+                className="mt-2 text-4xl leading-tight text-parchment lg:text-5xl"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                {facility.title}
+              </h1>
+            </div>
             {introText && (
-              <p className="mt-4 text-sm leading-7 text-charcoal/80">
+              <p className="border-l-2 border-brass pl-5 text-base leading-8 text-parchment/80">
                 {introText}
               </p>
             )}
@@ -131,23 +143,32 @@ export default async function FacilityDetailPage({
         </div>
       </section>
 
-      <section className="mx-auto max-w-3xl px-6 py-16">
-        <ScrollReveal>
+      <section
+        className={`mx-auto grid items-start gap-10 px-6 py-12 lg:px-10 lg:py-16 ${
+          showAboutSection ? "max-w-[1500px] lg:grid-cols-[3fr_2fr]" : "max-w-5xl"
+        }`}
+      >
+        <ScrollReveal className="min-w-0">
           <GalleryViewer images={allImages} facilityTitle={facility.title} />
         </ScrollReveal>
 
         {showAboutSection && (
-          <ScrollReveal delay={0.1} className="mt-10">
-            <div className="flex items-center justify-between border-b border-ink/20 pb-3">
-              <h2
-                className="text-xl text-ink"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
+          <ScrollReveal delay={0.1}>
+            <div className="border border-ink/10 border-t-4 border-t-brass bg-paper p-6 sm:p-8">
+              <h2 className="text-2xl text-ink" style={{ fontFamily: "var(--font-display)" }}>
                 About This Facility
               </h2>
-            </div>
-            <div className="mt-6 prose prose-ink max-w-none">
-              <p className="leading-7 text-charcoal/80">{aboutText}</p>
+              <div className="mt-5 space-y-4">
+                {paragraphs.map((text, i) => (
+                  <p key={i} className="text-sm leading-7 text-charcoal/85">{text}</p>
+                ))}
+              </div>
+              <Link
+                href="/programs"
+                className="mt-7 inline-flex bg-ink px-6 py-3 text-xs font-semibold uppercase tracking-wide text-parchment transition hover:bg-brass hover:text-ink"
+              >
+                Explore Programs
+              </Link>
             </div>
           </ScrollReveal>
         )}
