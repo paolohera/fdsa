@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { verifyTurnstile } from "@/lib/verify-turnstile";
 import { enrollRatelimit, getClientIp } from "@/lib/rate-limit";
+import { notifyByEmail } from "@/lib/notify-email";
 
 export type EnrollFormState = {
   status: "idle" | "success" | "error";
@@ -67,6 +68,16 @@ export async function submitEnrollment(
   if (error) {
     return { status: "error", message: sanitizeError(error) };
   }
+
+  notifyByEmail({
+    subject: `New FDSA pre-enrollment${programName ? `: ${programName}` : ""}`,
+    lines: [
+      `Program: ${programName ?? "Not specified"}`,
+      ...(fields ?? []).map((field) => `${field.label}: ${data[field.field_key] ?? "-"}`),
+      "",
+      "Open: https://www.fdsa.site/admin/enrollment",
+    ],
+  });
 
   return {
     status: "success",

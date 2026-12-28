@@ -4,9 +4,6 @@ import { generalRatelimit, loginRatelimit, getClientIp } from "@/lib/rate-limit"
 import { securityHeadersMiddleware } from "@/lib/security-headers";
 
 export async function proxy(request: NextRequest) {
-  // Apply security headers first
-  const response = securityHeadersMiddleware();
-
   const ip = getClientIp(request.headers);
   const { pathname } = request.nextUrl;
 
@@ -43,12 +40,9 @@ export async function proxy(request: NextRequest) {
   // Existing Supabase session refresh + /admin route protection.
   const sessionResponse = await updateSession(request);
 
-  // Merge headers from session response into our security headers response
-  sessionResponse.headers.forEach((value, key) => {
-    response.headers.set(key, value);
-  });
-
-  return response;
+  // Add the security headers to the session response itself, so that its
+  // redirect status and all of its cookies are kept.
+  return securityHeadersMiddleware(sessionResponse);
 }
 
 export const config = {

@@ -8,7 +8,7 @@ import { createStaticClient } from "@/lib/supabase/server-static";
 export const metadata: Metadata = {
   title: "Facilities",
   description:
-    "Explore FDSA's hangars, labs, and learning spaces at the Mactan-Cebu International Airport campus, built for hands-on aviation training.",
+    "Explore FDSA's hangars, labs, and learning spaces at the campus near Mactan-Cebu International Airport, built for hands-on aviation training.",
   alternates: { canonical: "/facilities" },
 };
 
@@ -63,8 +63,8 @@ export default async function FacilitiesPage() {
             Facilities
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-parchment/70">
-            Hangars, labs, and learning spaces at the Mactan-Cebu International
-            Airport campus, built around hands-on aviation training.
+            Hangars, labs, and learning spaces at the campus near Mactan-Cebu
+            International Airport, built around hands-on aviation training.
           </p>
         </ScrollReveal>
       </section>

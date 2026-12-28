@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-export function securityHeadersMiddleware() {
-  const response = NextResponse.next();
+// Adds the headers to the given response, keeping its status and cookies.
+export function securityHeadersMiddleware(response: NextResponse = NextResponse.next()) {
 
   // Prevent clickjacking
   response.headers.set("X-Frame-Options", "DENY");

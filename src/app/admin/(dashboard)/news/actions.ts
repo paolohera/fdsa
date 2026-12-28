@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { requireAdmin } from "@/lib/admin-auth";
 import { MAX_GALLERY_IMAGES } from "@/lib/news-gallery";
 
 const VALID_PRIORITIES = ["normal", "featured", "pinned"] as const;
@@ -92,10 +93,7 @@ async function uploadGalleryImages(
 }
 
 export async function createPost(formData: FormData) {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { supabase, userId } = await requireAdmin();
 
   const title = formData.get("title") as string;
   const body = formData.get("body") as string;
@@ -135,7 +133,7 @@ export async function createPost(formData: FormData) {
       location,
       published,
       priority,
-      author_id: user?.id,
+      author_id: userId,
       image_url: imageUrl,
       storage_path: storagePath,
       ...(createdAt ? { created_at: createdAt } : {}),
@@ -159,7 +157,7 @@ export async function createPost(formData: FormData) {
 }
 
 export async function updatePost(id: string, formData: FormData) {
-  const supabase = await createClient();
+  const { supabase } = await requireAdmin();
 
   const title = formData.get("title") as string;
   const body = formData.get("body") as string;
@@ -238,7 +236,7 @@ export async function updatePost(id: string, formData: FormData) {
 // Quick pin/feature toggle used directly from the news list row — no need
 // to open the full edit form just to change priority.
 export async function setPostPriority(id: string, priority: Priority) {
-  const supabase = await createClient();
+  const { supabase } = await requireAdmin();
   await supabase
     .from("news_posts")
     .update({ priority: VALID_PRIORITIES.includes(priority) ? priority : "normal" })
@@ -250,7 +248,7 @@ export async function setPostPriority(id: string, priority: Priority) {
 }
 
 export async function removePostImage(id: string, storagePath: string | null) {
-  const supabase = await createClient();
+  const { supabase } = await requireAdmin();
   if (storagePath) {
     await supabase.storage.from("news-images").remove([storagePath]);
   }
@@ -266,7 +264,7 @@ export async function removePostImage(id: string, storagePath: string | null) {
 // Removes a single gallery image — called from a per-thumbnail form on the
 // edit page, so admins don't have to resave the whole post to drop one image.
 export async function deleteGalleryImage(imageId: string, postId: string, storagePath: string) {
-  const supabase = await createClient();
+  const { supabase } = await requireAdmin();
   await supabase.storage.from("news-images").remove([storagePath]);
   await supabase.from("news_post_images").delete().eq("id", imageId);
 
@@ -275,7 +273,7 @@ export async function deleteGalleryImage(imageId: string, postId: string, storag
 }
 
 export async function deletePost(id: string) {
-  const supabase = await createClient();
+  const { supabase } = await requireAdmin();
 
   const [{ data: existing }, { data: galleryImages }] = await Promise.all([
     supabase.from("news_posts").select("storage_path").eq("id", id).maybeSingle(),

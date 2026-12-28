@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { createClient } from "@/lib/supabase/server";
+import { requireAdmin } from "@/lib/admin-auth";
 
 type Result = { error?: string };
 
@@ -14,7 +14,7 @@ function refresh() {
 // Adds the image if none exists yet, or replaces the existing one —
 // this table only ever holds a single row.
 export async function uploadAboutImage(formData: FormData): Promise<Result> {
-  const supabase = await createClient();
+  const { supabase } = await requireAdmin();
   const file = formData.get("image");
   if (!(file instanceof File) || file.size === 0) return { error: "Please choose an image file." };
 
@@ -37,7 +37,7 @@ export async function uploadAboutImage(formData: FormData): Promise<Result> {
 }
 
 export async function deleteAboutImage(id: string): Promise<Result> {
-  const supabase = await createClient();
+  const { supabase } = await requireAdmin();
   const { data, error } = await supabase
     .from("about_image")
     .delete()

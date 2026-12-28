@@ -1,69 +1,29 @@
-# University Site — Admin/DB Foundation
+# FDSA Website and Admin Portal
 
-Next.js 16 (App Router) + Supabase. This first slice proves out the
-connection and pattern: auth, role-based access, and one CRUD content type
-(`news_posts`). Everything else (programs, events, faculty, public pages)
-follows the same shape.
+Public website and admin dashboard for the FDSA Flight Dynamics School of
+Aeronautics. Built with Next.js 16 (App Router), React 19, Supabase and
+Tailwind CSS 4.
 
-## What's here
+## Layout
 
-- `src/lib/supabase/` — three Supabase clients: `client.ts` (browser),
-  `server.ts` (Server Components/Actions), `middleware.ts` (session refresh
-  + route protection helper used by `src/proxy.ts`)
-- `src/proxy.ts` — Next.js 16's request middleware. Keeps the auth session
-  fresh and redirects unauthenticated visitors away from `/admin`.
-- `src/app/admin/` — the admin panel:
-  - `/admin/login` — email/password sign-in
-  - `/admin` — dashboard (currently just a live DB connection check)
-  - `/admin/news` — list, create, edit, delete news posts
-- `supabase/schema.sql` — run this once in the Supabase SQL Editor. Creates
-  `profiles` (role-based access) and `news_posts`, with row-level security
-  so public visitors only ever see published posts, and only `admin`/`editor`
-  roles can write.
+- `src/app/(site)/` — public pages
+- `src/app/admin/` — login and dashboard
+- `src/lib/supabase/` — browser, server, static and session clients
+- `src/proxy.ts` — rate limiting, security headers, session refresh and
+  `/admin` protection
+- `supabase/migrations/` — SQL migrations. These do not create the whole
+  database from scratch.
 
 ## Setup
 
-1. **Create a Supabase project** at supabase.com if you don't have one yet.
-
-2. **Run the schema.** Supabase Dashboard -> SQL Editor -> paste the contents
-   of `supabase/schema.sql` -> Run.
-
-3. **Copy env vars.**
-   ```
-   cp .env.local.example .env.local
-   ```
-   Fill in `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-   from Supabase Dashboard -> Project Settings -> API.
-
-4. **Install and run.**
-   ```
-   npm install
-   npm run dev
-   ```
-
-5. **Create your first admin user.** Either:
-   - Supabase Dashboard -> Authentication -> Users -> Add user, or
-   - Sign up flow (not built yet — for now, add users via the dashboard)
-
-   Then promote them to admin by running in the SQL Editor:
-   ```sql
-   update public.profiles set role = 'admin' where email = 'you@university.edu';
-   ```
-
-6. Visit `/admin/login` and sign in.
+1. Copy `.env.local.example` to `.env.local` and fill in every value
+   (Supabase, Upstash Redis and Cloudflare Turnstile).
+2. Run `npm install`, then `npm run dev`.
+3. Visit `/admin/login`.
 
 ## Roles
 
-`profiles.role` is one of `admin`, `editor`, `viewer` (default). Only
-`admin`/`editor` can reach the admin panel and write `news_posts`. Extend
-this table's `role` check constraint if you need finer-grained roles later
-(e.g. a `faculty` role that can only edit their own bio, once that table
-exists).
-
-## Not built yet (by design — this was scoped as DB connection + admin first)
-
-- Public-facing pages (home, admissions, academics, etc.)
-- Additional content types (programs, events, faculty) — copy the
-  `news_posts` pattern (table + RLS policy + admin CRUD pages)
-- Public signup / password reset flows
-- Image/file uploads via Supabase Storage
+The dashboard and admin server actions require a signed-in user with a row in
+`profiles` whose `role` is not `viewer`. Some actions, such as editing program
+content, are stricter. Row-level security in Supabase should enforce the same
+rules on the database and storage.

@@ -2,7 +2,6 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
 import { requireAdmin } from "@/lib/admin-auth";
 
 function randomFileName(originalName: string) {
@@ -11,7 +10,7 @@ function randomFileName(originalName: string) {
 }
 
 export async function updateProgramImage(programCode: string, formData: FormData) {
-  const supabase = await createClient();
+  const { supabase } = await requireAdmin();
 
   const file = formData.get("image") as File | null;
   if (!file || file.size === 0) {
@@ -59,7 +58,7 @@ export async function updateProgramImage(programCode: string, formData: FormData
 }
 
 export async function removeProgramImage(programCode: string, storagePath: string | null) {
-  const supabase = await createClient();
+  const { supabase } = await requireAdmin();
 
   if (storagePath) {
     await supabase.storage.from("program-images").remove([storagePath]);
@@ -77,7 +76,7 @@ export async function removeProgramImage(programCode: string, storagePath: strin
 const MAX_TOTAL_CARDS = 10;
 
 export async function createCustomProgramCard(formData: FormData) {
-  const supabase = await createClient();
+  const { supabase } = await requireAdmin();
 
   const { count } = await supabase
     .from("program_images")
@@ -161,7 +160,7 @@ export async function setProgramCardHidden(code: string, hidden: boolean) {
 }
 
 export async function deleteCustomProgramCard(code: string, storagePath: string | null) {
-  const supabase = await createClient();
+  const { supabase } = await requireAdmin();
 
   if (storagePath) {
     await supabase.storage.from("program-images").remove([storagePath]);

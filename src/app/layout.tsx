@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     template: "%s | Flight Dynamics School of Aeronautics",
   },
   description:
-    "Flight Dynamics School of Aeronautics (FDSA) offers CHED-, CAAP-, and DepEd-recognized aviation programs at Mactan-Cebu International Airport, Lapu-Lapu City. Aircraft maintenance, avionics, and Senior High School tracks.",
+    "Flight Dynamics School of Aeronautics (FDSA) offers CHED-, CAAP-, and DepEd-recognized aviation programs near Mactan-Cebu International Airport, Lapu-Lapu City. Aircraft maintenance, avionics, and Senior High School tracks.",
   keywords: [
     "aviation school Cebu",
     "aircraft maintenance technology",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     siteName: "Flight Dynamics School of Aeronautics, Inc.",
     title: "Flight Dynamics School of Aeronautics, Inc.",
     description:
-      "CHED-, CAAP-, and DepEd-recognized aviation programs at Mactan-Cebu International Airport, Lapu-Lapu City.",
+      "CHED-, CAAP-, and DepEd-recognized aviation programs near Mactan-Cebu International Airport, Lapu-Lapu City.",
     images: [{ url: "/fdsa-logo.png" }],
     locale: "en_PH",
   },
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Flight Dynamics School of Aeronautics, Inc.",
     description:
-      "CHED-, CAAP-, and DepEd-recognized aviation programs at Mactan-Cebu International Airport, Lapu-Lapu City.",
+      "CHED-, CAAP-, and DepEd-recognized aviation programs near Mactan-Cebu International Airport, Lapu-Lapu City.",
     images: ["/fdsa-logo.png"],
   },
   alternates: {
@@ -64,7 +64,7 @@ const organizationJsonLd = {
   url: SITE_URL,
   logo: `${SITE_URL}/fdsa-logo.png`,
   description:
-    "Flight Dynamics School of Aeronautics offers CHED-, CAAP-, and DepEd-recognized aviation programs at Mactan-Cebu International Airport.",
+    "Flight Dynamics School of Aeronautics offers CHED-, CAAP-, and DepEd-recognized aviation programs near Mactan-Cebu International Airport.",
   address: {
     "@type": "PostalAddress",
     streetAddress: "The Runway Building, Pak-Pakan Rd",
@@ -72,7 +72,7 @@ const organizationJsonLd = {
     addressRegion: "Cebu",
     addressCountry: "PH",
   },
-  telephone: "+63-32-607-92",
+  telephone: "+63-32-507-9887",
   email: "flightdynamicsjdc@gmail.com",
   sameAs: ["https://www.facebook.com/fdsa.edu"],
   foundingDate: "1988",

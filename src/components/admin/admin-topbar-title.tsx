@@ -8,6 +8,7 @@ const SECTION_LABELS: { prefix: string; label: string }[] = [
   { prefix: "/admin/about/vision-mission", label: "Vision & Mission" },
   { prefix: "/admin/about/values", label: "Core Values" },
   { prefix: "/admin/about", label: "About Page" },
+  { prefix: "/admin/notifications", label: "Email Alerts" },
   { prefix: "/admin/messages", label: "Messages" },
   { prefix: "/admin", label: "Dashboard" },
 ];

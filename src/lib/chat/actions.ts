@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { verifyTurnstile } from "@/lib/verify-turnstile";
+import { requireAdmin } from "@/lib/admin-auth";
 import { chatStartRatelimit, chatMessageRatelimit, getClientIp } from "@/lib/rate-limit";
 
 const MAX_MESSAGE_LENGTH = 1000;
@@ -165,7 +166,7 @@ export async function sendAdminReply(
     return { ok: false, error: "Message can't be empty." };
   }
 
-  const supabase = await createClient();
+  const { supabase } = await requireAdmin();
 
   const { error: insertError } = await supabase.from("chat_messages").insert({
     conversation_id: conversationId,
@@ -197,7 +198,7 @@ export async function sendAdminReply(
 export async function markConversationRead(
   conversationId: string
 ): Promise<ActionResult> {
-  const supabase = await createClient();
+  const { supabase } = await requireAdmin();
 
   const { error } = await supabase
     .from("chat_conversations")
@@ -217,7 +218,7 @@ export async function banVisitorFromConversation(
   conversationId: string,
   visitorId: string
 ): Promise<ActionResult> {
-  const supabase = await createClient();
+  const { supabase } = await requireAdmin();
 
   const { error: banError } = await supabase.from("chat_banned_visitors").insert({
     visitor_id: visitorId,
@@ -244,7 +245,7 @@ export async function banVisitorFromConversation(
 }
 
 export async function closeConversation(conversationId: string): Promise<ActionResult> {
-  const supabase = await createClient();
+  const { supabase } = await requireAdmin();
 
   const { error } = await supabase
     .from("chat_conversations")

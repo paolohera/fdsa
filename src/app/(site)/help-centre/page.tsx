@@ -62,7 +62,7 @@ const faqGroups: FaqGroup[] = [
       {
         question: "Where is the campus located?",
         answer:
-          "FDSA is located at Mactan-Cebu International Airport (MCIAA), Pajac, Lapu-Lapu City, Cebu. Full address details are on our Contact page.",
+          "FDSA is located near Mactan-Cebu International Airport (MCIAA), Pajac, Lapu-Lapu City, Cebu. Full address details are on our Contact page.",
       },
       {
         question: "Can I visit the campus before enrolling?",

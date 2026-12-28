@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { createClient } from "@/lib/supabase/server";
+import { requireAdmin } from "@/lib/admin-auth";
 
 function randomFileName(originalName: string) {
   const ext = originalName.includes(".") ? originalName.split(".").pop() : "jpg";
@@ -9,7 +9,7 @@ function randomFileName(originalName: string) {
 }
 
 export async function updateHeroImage(formData: FormData) {
-  const supabase = await createClient();
+  const { supabase } = await requireAdmin();
 
   const file = formData.get("image") as File | null;
   if (!file || file.size === 0) {

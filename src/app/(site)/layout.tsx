@@ -57,7 +57,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
                     </p>
                   </div>
                   <p className="mt-4 text-xs leading-5 text-parchment/50">
-                    Training aviation professionals since 1988, at Mactan-Cebu
+                    Training aviation professionals since 1988, near Mactan-Cebu
                     International Airport.
                   </p>
                   <a
@@ -107,7 +107,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
                       Help Centre
                     </Link>
                     <Link href="/privacy" className="w-fit transition hover:text-parchment">
-                      Privacy Notice
+                      Privacy Policy
                     </Link>
                   </nav>
                 </div>

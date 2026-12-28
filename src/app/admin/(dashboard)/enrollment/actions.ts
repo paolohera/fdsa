@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { requireAdmin } from "@/lib/admin-auth";
 
 function slugifyKey(label: string) {
   return label
@@ -13,7 +13,7 @@ function slugifyKey(label: string) {
 }
 
 export async function createField(formData: FormData) {
-  const supabase = await createClient();
+  const { supabase } = await requireAdmin();
 
   const label = formData.get("label") as string;
   const fieldType = formData.get("field_type") as string;
@@ -54,7 +54,7 @@ export async function createField(formData: FormData) {
 }
 
 export async function updateField(id: string, formData: FormData) {
-  const supabase = await createClient();
+  const { supabase } = await requireAdmin();
 
   const label = formData.get("label") as string;
   const required = formData.get("required") === "on";
@@ -86,14 +86,14 @@ export async function updateField(id: string, formData: FormData) {
 }
 
 export async function deleteField(id: string) {
-  const supabase = await createClient();
+  const { supabase } = await requireAdmin();
   await supabase.from("enrollment_fields").delete().eq("id", id);
   revalidatePath("/admin/enrollment/fields");
   revalidatePath("/enroll");
 }
 
 export async function reorderFields(orderedIds: string[]) {
-  const supabase = await createClient();
+  const { supabase } = await requireAdmin();
 
   // Update every field's sort_order in one pass based on its new index.
   await Promise.all(
@@ -107,7 +107,7 @@ export async function reorderFields(orderedIds: string[]) {
 }
 
 export async function moveField(id: string, direction: "up" | "down") {
-  const supabase = await createClient();
+  const { supabase } = await requireAdmin();
 
   const { data: fields } = await supabase
     .from("enrollment_fields")
@@ -133,7 +133,7 @@ export async function moveField(id: string, direction: "up" | "down") {
 }
 
 export async function updateSubmissionStatus(id: string, status: "new" | "reviewed" | "contacted") {
-  const supabase = await createClient();
+  const { supabase } = await requireAdmin();
   await supabase
     .from("enrollment_submissions")
     .update({ status, reviewed_at: status !== "new" ? new Date().toISOString() : null })
@@ -144,7 +144,7 @@ export async function updateSubmissionStatus(id: string, status: "new" | "review
 }
 
 export async function deleteSubmission(id: string) {
-  const supabase = await createClient();
+  const { supabase } = await requireAdmin();
   const { error } = await supabase.from("enrollment_submissions").delete().eq("id", id);
   if (error) {
     console.error("Failed to delete enrollment submission:", error);

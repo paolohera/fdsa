@@ -7,7 +7,7 @@ import { createStaticClient } from "@/lib/supabase/server-static";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Learn about FDSA's history since 1988, our vision, mission, and core values as an aviation school at Mactan-Cebu International Airport.",
+    "Learn about FDSA's history since 1988, our vision, mission, and core values as an aviation school near Mactan-Cebu International Airport.",
   alternates: { canonical: "/about" },
 };
 

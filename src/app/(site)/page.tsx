@@ -95,7 +95,7 @@ export default async function HomePage() {
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-ink/5">
                   <Image
                     src={aboutImage.image_url}
-                    alt="FDSA campus at Mactan-Cebu International Airport"
+                    alt="FDSA campus near Mactan-Cebu International Airport"
                     fill
                     sizes="(min-width: 640px) 50vw, 100vw"
                     className="object-cover transition duration-700 group-hover:scale-[1.02]"
@@ -158,7 +158,7 @@ export default async function HomePage() {
               <p className="mt-4 text-sm leading-8 text-charcoal/80">
                 Founded in 1988, FDSA began with a vision to prepare Filipinos for
                 meaningful careers in aviation. From its early beginnings in Manila
-                to its campus at Mactan-Cebu International Airport, that mission has
+                to its campus near Mactan-Cebu International Airport, that mission has
                 continued to evolve with the industry.
               </p>
               <p className="mt-4 text-sm leading-8 text-charcoal/80">
@@ -394,7 +394,7 @@ export default async function HomePage() {
               >
                 Phone
               </p>
-              <p className="mt-1 text-sm text-charcoal/80">+63 32 607 92</p>
+              <p className="mt-1 text-sm text-charcoal/80">(032) 507 9887</p>
 
               <p
                 className="mt-6 text-xs font-semibold uppercase tracking-wide text-brass"

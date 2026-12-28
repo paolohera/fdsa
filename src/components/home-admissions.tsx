@@ -7,7 +7,7 @@ const eyebrow = "text-xs font-semibold uppercase tracking-[0.3em] text-brass";
 const reasons = [
   { title: "Government Approved", text: "Programs approved by CHED, CAAP or DepEd." },
   { title: "Since 1988", text: "Preparing Filipinos for careers in aviation for more than three decades." },
-  { title: "At the Airport", text: "A campus at Mactan-Cebu International Airport." },
+  { title: "Near the Airport", text: "A campus near Mactan-Cebu International Airport." },
   { title: "Hands-On Training", text: "Hangar and laboratory learning alongside classroom study." },
 ];
 

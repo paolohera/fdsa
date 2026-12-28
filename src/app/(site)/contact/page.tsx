@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Mail, MapPin } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import ScrollReveal from "@/components/scroll-reveal";
 import ContactForm from "@/components/contact-form";
 
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Reach FDSA for admissions, program, or campus visit inquiries. Located at Mactan-Cebu International Airport, Lapu-Lapu City, Cebu, Philippines.",
+    "Reach FDSA for admissions, program, or campus visit inquiries. Located near Mactan-Cebu International Airport, Lapu-Lapu City, Cebu, Philippines.",
   alternates: { canonical: "/contact" },
 };
 
@@ -71,6 +71,14 @@ export default function ContactPage() {
                   Lapu-Lapu City, Cebu, Philippines
                 </span>
               </div>
+
+              <a
+                href="tel:+63325079887"
+                className="flex items-center gap-3 transition hover:text-ink"
+              >
+                <Phone size={18} className="shrink-0 text-brass" />
+                (032) 507 9887
+              </a>
 
               <a
                 href="mailto:flightdynamicsjdc@gmail.com"

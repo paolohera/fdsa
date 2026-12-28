@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { createClient } from "@/lib/supabase/server";
+import { requireAdmin } from "@/lib/admin-auth";
 
 type Result = { error?: string };
 
@@ -14,7 +14,7 @@ function refresh() {
 
 /** Adds a new entry (no id) or updates an existing one. */
 export async function saveTimelineEntry(formData: FormData): Promise<Result> {
-  const supabase = await createClient();
+  const { supabase } = await requireAdmin();
   const id = String(formData.get("id") ?? "");
   const year = String(formData.get("year") ?? "").trim();
   const title = String(formData.get("title") ?? "").trim();
@@ -66,7 +66,7 @@ export async function saveTimelineEntry(formData: FormData): Promise<Result> {
 }
 
 export async function deleteTimelineEntry(id: string): Promise<Result> {
-  const supabase = await createClient();
+  const { supabase } = await requireAdmin();
   const { data, error } = await supabase
     .from("timeline_entries")
     .delete()
@@ -82,7 +82,7 @@ export async function deleteTimelineEntry(id: string): Promise<Result> {
 
 // Swaps sort_order with the neighboring entry in the given direction.
 export async function moveTimelineEntry(id: string, direction: "up" | "down"): Promise<Result> {
-  const supabase = await createClient();
+  const { supabase } = await requireAdmin();
   const { data: entries } = await supabase
     .from("timeline_entries")
     .select("id, sort_order")

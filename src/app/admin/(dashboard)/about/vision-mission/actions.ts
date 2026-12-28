@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { requireAdmin } from "@/lib/admin-auth";
 
 function randomFileName(originalName: string) {
   const ext = originalName.includes(".") ? originalName.split(".").pop() : "jpg";
@@ -10,7 +10,7 @@ function randomFileName(originalName: string) {
 }
 
 export async function updateVisionMission(id: string, formData: FormData) {
-  const supabase = await createClient();
+  const { supabase } = await requireAdmin();
 
   const heading = formData.get("heading") as string;
   const body = formData.get("body") as string;

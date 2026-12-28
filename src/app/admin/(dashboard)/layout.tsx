@@ -41,11 +41,10 @@ export default async function AdminLayout({
     data: { user },
   } = await supabase.auth.getUser();
 
-  // Middleware already redirects unauthenticated visitors away from /admin,
-  // but the login page itself renders through this same route group without
-  // a user, so bail out quietly rather than double-guarding there.
+  // The proxy already redirects signed-out visitors; this is a second guard.
+  // The login page is outside this route group, so it cannot loop.
   if (!user) {
-    return <>{children}</>;
+    redirect("/admin/login");
   }
 
   const { data: profile } = await supabase
@@ -121,6 +120,7 @@ export default async function AdminLayout({
 
       <p className={groupLabel}>Site Settings</p>
       <AdminNavLink href="/admin/dev-notice" label="Development Notice" icon={<Construction size={17} strokeWidth={2} />} />
+      <AdminNavLink href="/admin/notifications" label="Email Alerts" icon={<Mail size={17} strokeWidth={2} />} />
     </nav>
   );
 

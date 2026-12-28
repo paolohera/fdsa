@@ -2,10 +2,10 @@
  
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { requireAdmin } from "@/lib/admin-auth";
  
 export async function updateCoreValue(id: string, formData: FormData) {
-  const supabase = await createClient();
+  const { supabase } = await requireAdmin();
  
   const title = formData.get("title") as string;
   const body = formData.get("body") as string;

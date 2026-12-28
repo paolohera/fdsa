@@ -1,11 +1,23 @@
 import { createClient } from "@/lib/supabase/server";
 
+// For server actions: the caller must be signed in and have a profile whose
+// role is not "viewer", the same rule the admin dashboard layout applies.
 export async function requireAdmin(): Promise<{ supabase: Awaited<ReturnType<typeof createClient>>; userId: string }> {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
 
   if (!user) {
     throw new Error("Unauthorized: Please sign in");
+  }
+
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("role")
+    .eq("id", user.id)
+    .single();
+
+  if (!profile || profile.role === "viewer") {
+    throw new Error("Unauthorized: Your account does not have admin access");
   }
 
   return { supabase, userId: user.id };

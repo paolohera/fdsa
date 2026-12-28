@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { verifyTurnstile } from "@/lib/verify-turnstile";
 import { contactRatelimit, getClientIp } from "@/lib/rate-limit";
+import { notifyByEmail } from "@/lib/notify-email";
 
 export type ContactFormState = {
   status: "idle" | "success" | "error";
@@ -54,6 +55,19 @@ export async function submitContactMessage(
       message: "Something went wrong sending your message. Please try again.",
     };
   }
+
+  notifyByEmail({
+    subject: `New FDSA message from ${name}`,
+    lines: [
+      `From: ${name}`,
+      `Email: ${email}`,
+      "",
+      message,
+      "",
+      "Open: https://www.fdsa.site/admin/messages",
+    ],
+    replyTo: email,
+  });
 
   return {
     status: "success",
